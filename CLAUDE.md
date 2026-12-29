@@ -122,6 +122,12 @@ Always update `FEATURE-LIST.md` (repo root) after a new feature has been fully r
 - A cost-ratio test's baseline must exclude the cost under test: run the mutation that makes the cost worse and see the test fail before recording a ratio, and measure an absolute budget on a Mac instead of estimating it. DW-024's baseline went through the entry point that also made the copy and ran the diff, so the recorded ratio of 1.07 was really 2.04 and a per-character lookup added to `StyleDiff` would have passed; the "perhaps 200 ms" keystroke budget was 0.48 s.
 - cmark reports a table's range, and its header's range, from a text line directly above the header, so never derive a position inside a table from `range.lowerBound` (the delimiter row is the line above the first body row), and give every table corpus a text-line-above case (DW-025's no-change corpus had none, and a valid GFM table lost its table until review found it).
 
-## Agent backlog
+<!-- BACKLOG.MD GUIDELINES START -->
+<!-- backlog.md-instructions-version: 2.0.0 -->
+## Backlog.md
 
-Backlog items for this project live in Notion: the `Agent Backlog Items` database, Project ID `downwrite`, keys `DW-NNN`. Use the `notion-agent-backlog` skill to add, read, refine or move them, and only ever read or write items whose Project ID is `downwrite`. Items are my product decisions: don't move one into Ready, Done or Cancelled unless I say.
+This project uses Backlog.md for tasks (plans, acceptance criteria, Q&A), drafts, milestones, docs and project decisions.
+
+- `backlog agent-instructions` — Start here for Backlog work.
+- `backlog <command> --help` — Commands and options (record changes via CLI only).
+<!-- BACKLOG.MD GUIDELINES END -->
