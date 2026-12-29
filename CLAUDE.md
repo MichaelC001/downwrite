@@ -13,7 +13,7 @@ Native macOS Markdown editor (SwiftUI + AppKit/TextKit 1). Goal: Bear-like editi
 | `Packaging/` | `Info.plist` (template: `__VERSION__`/`__BUILD__`), entitlements, icon artwork + `AppIcon.icon`. |
 | `scripts/` | `build-app.sh`, `make-dmg.sh`, `linux-test.sh`, `ci-local.sh`, `generate-icons.py`. |
 | `.github/workflows/` | `ci.yml` (Linux core + macOS build/test/e2e), `release.yml` (tag → DMG). |
-| `FEATURE-LIST.md` | Table of every user-facing feature with the release it shipped in and that release's date. Keep it current (see *Feature list* under Development workflow). |
+| `FEATURE-LIST.md` | Table of every user-facing feature with the release it shipped in and that release's date. Keep it current (see *Feature list* below). |
 
 ## Commands
 
@@ -100,21 +100,7 @@ GPL-3.0 (`LICENSE`), © Derrick Wheals. Dependencies must be GPL-3.0-compatible 
 - Keep the app **light**: no new dependencies without a strong reason (current: swift-markdown, bundled Mermaid).
 - UI changes: add/adjust `StylerTests`/`EditorBehaviourTests` and look at the CI snapshots (`SnapshotTests`, `--selftest` window captures).
 
-## Development workflow (ai-sdlc)
-
-Non-trivial changes go through committed artifacts in `docs/changes/<YYYY-MM-DD>-<slug>/`: `intent.md` → `spec.md` (features only) → `plan.md` → code + tests → `review.md` + PR. Each artifact is committed at its gate, and the next stage starts from the committed file, not from conversation context. Use the `ai-sdlc` skills: `/ai-sdlc:intent`, `/ai-sdlc:spec`, `/ai-sdlc:plan`, `/ai-sdlc:build`, `/ai-sdlc:review`, `/ai-sdlc:status`.
-
-- Never write production code for a change without an approved `plan.md`.
-- If the implementation departs from `plan.md`, update the plan in the same commit.
-- Never mark your own artifact accepted or approved. Wait for the user.
-- Typos, dependency bumps and one-line config changes skip the process.
-
-Commands:
-
-- Test: `scripts/linux-test.sh` (Core, runs anywhere Docker does); `swift test` on macOS for everything
-- Lint: `<lint command>` (none configured in this repo yet)
-
-### Feature list
+## Feature list
 
 Always update `FEATURE-LIST.md` (repo root) after a new feature has been fully released, meaning it is merged and shipped in a tagged release (`vX.Y.Z`). Append one row at the bottom with the columns Area, Feature, What it does, Release and Released, matching the existing rows.
 
@@ -122,7 +108,7 @@ Always update `FEATURE-LIST.md` (repo root) after a new feature has been fully r
 - Release is the tag that first shipped the feature, linked to its GitHub release page. Released is that tag's date, from `git for-each-ref refs/tags/vX.Y.Z --format='%(creatordate:short)'` (the maintainer's local date), not the merge or commit date.
 - Never guess a version or a date. If the feature is merged but not tagged yet, tell the user the row is still owed and add it once the tag exists.
 
-### Things Claude gets wrong here
+## Things Claude gets wrong here
 
 <!-- Add one line per recurring mistake found in review. Keep this list short; remove entries once they stop recurring. -->
 - Guards on editing commands are decided by what AppKit does, not by the spec's wording: the word deletes (⌥⌫, ⌥⌦) skip punctuation and line breaks and ⌃⌫ is its own selector, so probe a plain `NSTextView` first, guard every variant, and test each one.
@@ -138,4 +124,4 @@ Always update `FEATURE-LIST.md` (repo root) after a new feature has been fully r
 
 ## Agent backlog
 
-Backlog items for this project live in Notion: the `Agent Backlog Items` database, Project ID `downwrite`, keys `DW-NNN`. Use the `notion-agent-backlog` skill to add, read, refine or move them, and only ever read or write items whose Project ID is `downwrite`. Items are my product decisions: don't start an intent, spec, plan or build for an item until I ask for it by key, and don't move one into Ready, Done or Cancelled unless I say. When you start an ai-sdlc stage for an item (intent, spec, plan, build, review), first set its Status to that stage, before doing the stage's work, then comment on the item at each gate and on merge, as that skill describes.
+Backlog items for this project live in Notion: the `Agent Backlog Items` database, Project ID `downwrite`, keys `DW-NNN`. Use the `notion-agent-backlog` skill to add, read, refine or move them, and only ever read or write items whose Project ID is `downwrite`. Items are my product decisions: don't move one into Ready, Done or Cancelled unless I say.
