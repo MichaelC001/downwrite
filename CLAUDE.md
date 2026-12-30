@@ -131,3 +131,17 @@ This project uses Backlog.md for tasks (plans, acceptance criteria, Q&A), drafts
 - `backlog agent-instructions` — Start here for Backlog work.
 - `backlog <command> --help` — Commands and options (record changes via CLI only).
 <!-- BACKLOG.MD GUIDELINES END -->
+
+## Agent skills
+
+### Issue tracker
+
+Issues and specs are Backlog.md tasks (`DW-###`), changed only through the `backlog` CLI; GitHub Issues is not used. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+The five default role names, stored as Backlog.md task labels; bug/enhancement is the task type. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` at the root, with ADRs kept as Backlog.md decisions. See `docs/agents/domain.md`.
