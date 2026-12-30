@@ -95,13 +95,11 @@ extension SelfTest {
         let name = files().first
         check(files().count == 1 && name?.hasPrefix("image-") == true && name?.hasSuffix(".png") == true, "imagepaste: the screenshot is saved as assets/image-….png", detail: "\(files())")
         check(name.map { tv.string.contains("\n\n![](assets/\($0))\n\n## Folded section") } == true, "imagepaste: its link is a paragraph of its own at the caret", detail: tv.string)
-        // What this change owns: the paste's text reached the document's binding, which is what SwiftUI saves. Whether the NSDocument also
-        // shows the "Edited" mark is SwiftUI's, and is unreliable right after the reload above: the first edit after a `revert` was not
-        // recorded for several seconds in 3 of 7 runs, for a typed character too (not specific to images; see the plan, step 14). So the
-        // mark is reported, not asserted.
+        // The insertion is made by a task, outside any event, right after the reload above: it must still mark the document (DW-021), or the
+        // file watcher takes the document for unedited and may revert it.
         check(coordinator.text.wrappedValue == tv.string, "imagepaste: the paste reached the document's text (what SwiftUI saves)")
-        let edited = await waitUntil(timeout: 10) { document.isDocumentEdited }
-        check(true, "imagepaste: note: the NSDocument \(edited ? "also marked" : "had not yet marked") the document as edited")
+        let edited = await waitUntil(timeout: 5) { document.isDocumentEdited }
+        check(edited, "imagepaste: the paste marks the document as edited", detail: "undo grouping level \(tv.undoManager?.groupingLevel ?? -1)")
         check(said == [name.map { "Image inserted: \($0)" } ?? ""], "imagepaste: the paste is announced", detail: "\(said)")
         check(notices.isEmpty, "imagepaste: a plain success shows no sheet", detail: "\(notices)")
         let carded = await waitUntil(timeout: 15) { coordinator.overlay.reservedHeights.values.contains { $0 > 100 } }

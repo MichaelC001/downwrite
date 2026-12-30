@@ -134,8 +134,7 @@ extension EditorCoordinator {
         }
 
         openFoldsHidingImages(at: edit.range.location)
-        tv.apply(edit)
-        tv.undoManager?.setActionName(actionName(for: job.kind, count: prepared.count))
+        tv.applyOutsideEvent(edit, actionName: actionName(for: job.kind, count: prepared.count))
         // A job queued at the same place goes after this one's links, not before them (the tracking above leaves it before).
         for index in pendingImageJobs.indices where pendingImageJobs[index].follows == job.id { pendingImageJobs[index].position = edit.selection }
 

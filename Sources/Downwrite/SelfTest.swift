@@ -91,6 +91,10 @@ enum SelfTest {
             await imagePasteWalkthrough(outDir: outDir, reusing: tv)
             return finish(outDir)
         }
+        if reloadOnly {                                        // (development: just the edits-after-a-reload walkthrough)
+            await reloadWalkthrough(reusing: tv)
+            return finish(outDir)
+        }
         if typingOnly {                                        // (development: just the typing walkthrough)
             await typingWalkthrough(outDir: outDir, reusing: tv)
             return finish(outDir)
@@ -202,6 +206,10 @@ enum SelfTest {
             check(document?.isDocumentEdited == false, "…still not marked as edited")
             tv.setSelectedRange(NSRange(location: tv.string.utf16.count, length: 0))
         }
+
+        // 4c. Editing after such a reload: the edited mark, undo and redo, saving (SelfTestReload.swift).
+        await reloadWalkthrough(reusing: tv)
+        tv.setSelectedRange(NSRange(location: tv.string.utf16.count, length: 0))
 
         // 5. Mermaid renders as a card and the source collapses.
         let diagram = await waitUntil(timeout: 30) { tv.subviews.contains { ($0 as? DiagramView)?.naturalSize != nil } }

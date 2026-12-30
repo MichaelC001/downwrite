@@ -143,6 +143,21 @@ final class ImagePasteFlowTests: ImageRigTestCase {
         XCTAssertEqual(files(r), [pastedName])
     }
 
+    /// `NSDocument` counts an edit when its undo group closes. AppKit closes a group at the end of an event, and the insertion runs in a
+    /// task, outside any event, so it has to close its own: left open, the document stays unmarked and the file watcher can revert it (DW-021).
+    func testTheInsertionIsACompleteUndoStepAsSoonAsItIsMade() async throws {
+        let r = try rig("Hello world\n")
+        let undo = try XCTUnwrap(r.h.textView.undoManager)
+        var levels: [Int] = []
+        r.h.coordinator.onAnnouncement = { _ in levels.append(undo.groupingLevel) }        // called right after the insertion, in the same task
+        putPNG(r.pb)
+        XCTAssertTrue(r.h.coordinator.pasteImages())
+        await r.h.coordinator.waitForImageWork()
+        XCTAssertTrue(r.text.contains(link(pastedName)))
+        XCTAssertEqual(levels, [0], "no undo group is left open for a later event to close")
+        XCTAssertTrue(undo.groupsByEvent, "typing is grouped by event as before")
+    }
+
     func testSeveralFilesGiveOneParagraphEachInOrder() async throws {
         let r = try rig("")
         let outside = r.folder.deletingLastPathComponent().appendingPathComponent("Elsewhere", isDirectory: true)

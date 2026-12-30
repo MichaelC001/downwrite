@@ -75,6 +75,22 @@ final class ExternalChangeTests: XCTestCase {
         XCTAssertEqual(h.textView.string, "something else entirely\n")
     }
 
+    func testAnEditMadeAfterTheReloadCanBeUndoneAndRedoneButNotPastTheReload() {
+        let h = EditorHarness(text: "start\n")
+        h.window.makeFirstResponder(h.textView)
+        h.select(5)
+        h.textView.insertText(" typed before", replacementRange: NSRange(location: NSNotFound, length: 0))
+        h.coordinator.update(text: "reloaded\n", settings: settings)
+        h.select(8)
+        h.textView.insertText(" and edited", replacementRange: NSRange(location: NSNotFound, length: 0))
+        XCTAssertEqual(h.textView.string, "reloaded and edited\n")
+        h.textView.undoManager?.undo()
+        XCTAssertEqual(h.textView.string, "reloaded\n")
+        XCTAssertEqual(h.textView.undoManager?.canUndo, false, "the edit made before the reload is out of reach")
+        h.textView.undoManager?.redo()
+        XCTAssertEqual(h.textView.string, "reloaded and edited\n")
+    }
+
     func testTheSameTextChangesNothing() {
         let h = EditorHarness(text: old)
         h.window.makeFirstResponder(h.textView)

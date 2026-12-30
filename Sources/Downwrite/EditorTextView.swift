@@ -189,6 +189,21 @@ final class EditorTextView: NSTextView {
         if scrollToSelection { scrollRangeToVisible(edit.selection) }
     }
 
+    /// `apply` for an edit made by a task rather than by a key, a click or a menu item, as one named undo step that is complete at once.
+    /// `NSDocument` counts an edit when its undo group closes, and AppKit closes the group it opened by itself only at the end of an
+    /// event. Outside one the group could stay open: the document was not marked as edited, and the file watcher, taking it for
+    /// unedited, could revert the edit (DW-021).
+    func applyOutsideEvent(_ edit: TextEdit, actionName: String) {
+        guard let um = undoManager else { return apply(edit) }
+        let byEvent = um.groupsByEvent
+        um.groupsByEvent = false                            // or beginUndoGrouping would open the event's group around this one
+        um.beginUndoGrouping()
+        apply(edit)
+        um.setActionName(actionName)
+        um.endUndoGrouping()
+        um.groupsByEvent = byEvent
+    }
+
     /// Replaces the Markdown of the grid table that starts at `tableStart` — the one write path for everything done in a
     /// grid. Undo is registered by hand so that a run of keystrokes in one cell (`coalesceKey`) is a single step and
     /// every structural change (add row, move column …) is its own.
