@@ -24,9 +24,9 @@ extension SelfTest {
             do { try text.write(to: url, atomically: true, encoding: .utf8) } catch { return false }
             return await waitUntil(timeout: 15) { tv.string == text }
         }
-        func type(_ c: String) async {
+        func typeX() async {
             guard let e = NSEvent.keyEvent(with: .keyDown, location: .zero, modifierFlags: [], timestamp: ProcessInfo.processInfo.systemUptime,
-                                           windowNumber: window.windowNumber, context: nil, characters: c, charactersIgnoringModifiers: c,
+                                           windowNumber: window.windowNumber, context: nil, characters: "x", charactersIgnoringModifiers: "x",
                                            isARepeat: false, keyCode: 7) else { return }
             let length = tv.string.utf16.count
             NSApp.postEvent(e, atStart: false)
@@ -38,7 +38,10 @@ extension SelfTest {
         let rounds = ["# One\n\nRewritten by another app.\n", "# Two\n\nRewritten again, over an undo history.\n", "Three.\n"]
         for (i, text) in rounds.enumerated() {
             let round = "round \(i + 1)"
-            guard await rewrite(text) else { return fail("\(round): the window shows the rewritten file", "edited \(document.isDocumentEdited), \(tv.string.count) characters") }
+            guard await rewrite(text) else {
+                fail("\(round): the window shows the rewritten file", "edited \(document.isDocumentEdited), \(tv.string.count) characters")
+                break
+            }
             await settle()
             check(!document.isDocumentEdited, "reload: \(round): the reload itself is not an edit")
             undo.undo()
@@ -46,7 +49,7 @@ extension SelfTest {
             check(tv.string == text, "reload: \(round): undo before any new edit leaves the reloaded text alone", detail: tv.string)
 
             tv.setSelectedRange(NSRange(location: text.utf16.count, length: 0))
-            await type("x")
+            await typeX()
             check(tv.string == text + "x", "reload: \(round): a key is typed", detail: tv.string)
             let marked = await waitUntil(timeout: 5) { document.isDocumentEdited }
             check(marked, "reload: \(round): the first edit after the reload marks the document as edited", detail: "undo grouping level \(undo.groupingLevel)")

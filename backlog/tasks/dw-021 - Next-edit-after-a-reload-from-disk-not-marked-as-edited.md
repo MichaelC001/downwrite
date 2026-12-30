@@ -1,13 +1,16 @@
 ---
 id: DW-021
 title: Next edit after a reload from disk not marked as edited
-status: To Do
-assignee: []
+status: Done
+assignee:
+  - '@claude'
 created_date: '2026-11-28T01:26:50Z'
-updated_date: '2026-12-30T06:18:47Z'
+updated_date: '2026-12-30T07:05:25Z'
 field_updated_at:
+  status: '2026-12-30T07:05:25.492Z'
+  assignee: '2026-12-30T06:30:28.274Z'
   labels: '2026-12-30T06:11:29.228Z'
-  content: '2026-12-30T06:18:47.178Z'
+  content: '2026-12-30T07:05:25.492Z'
 labels:
   - ready-for-agent
 dependencies: []
@@ -16,8 +19,25 @@ references:
     DW-002 plan, Deviations (step 14),
     docs/changes/2026-10-13-paste-and-drop-images/plan.md
   - https://app.todoist.com/app/task/6hmGwrq6j7CG2Wpq
+modified_files:
+  - Sources/Downwrite/EditorTextView.swift
+  - Sources/Downwrite/EditorImages.swift
+  - Sources/Downwrite/SelfTestReload.swift
+  - Sources/Downwrite/SelfTest.swift
+  - Sources/Downwrite/SelfTestImagePaste.swift
+  - Tests/DownwriteTests/ImagePasteTests.swift
+  - Tests/DownwriteTests/ExternalChangeTests.swift
+  - CLAUDE.md
 priority: high
 type: bug
+workflow_history:
+  - at: '2026-12-30T06:30:28Z'
+    from: To Do
+    status: In Progress
+  - at: '2026-12-30T07:05:25Z'
+    from: In Progress
+    status: Done
+    checked: {ac: [1, 2, 3, 4]}
 ---
 
 ## Description
@@ -32,11 +52,21 @@ After a document is reloaded from disk with `revert(toContentsOf:)` (what `check
 
 ## Acceptance Criteria
 <!-- AC:BEGIN -->
-- [ ] #1 After an external reload, a typed character marks the document as edited (real-app self-test step asserts it rather than only reporting it)
-- [ ] #2 After the reload, undo does not alter the reloaded text before any new edit
-- [ ] #3 An edit made after the reload can be undone and redone
-- [ ] #4 The image-paste self-test step's note about the unreliable mark is replaced by an assertion
+- [x] #1 After an external reload, a typed character marks the document as edited (real-app self-test step asserts it rather than only reporting it)
+- [x] #2 After the reload, undo does not alter the reloaded text before any new edit
+- [x] #3 An edit made after the reload can be undone and redone
+- [x] #4 The image-paste self-test step's note about the unreliable mark is replaced by an assertion
 <!-- AC:END -->
+
+## Implementation Plan
+
+<!-- SECTION:PLAN:BEGIN -->
+1. Red: real-app self-test step (SelfTestReload.swift) that reloads through the file watcher, then asserts undo, the edited mark, undo/redo and the saved file against the NSDocument.
+2. Find a way to drop stale undo entries in applyExternalText that leaves the undo manager's grouping intact.
+3. Replace the image-paste step's note by an assertion.
+4. Unit tests in ExternalChangeTests for undo/redo after a reload.
+5. Full tests, isolated-copy e2e, review.
+<!-- SECTION:PLAN:END -->
 
 ## Comments
 
@@ -95,4 +125,27 @@ After a reload from disk, the first edit marks the document as edited and is sav
 - How external changes are detected
 
 ---
+
+author: @claude
+created: 2026-12-30T07:05:25Z
+
+---
+
+**Cause (measured in the real app, differs from the brief).** NSDocument counts an edit when its undo group closes, and AppKit closes the group at the end of an event. An edit made from a task, outside any event, can leave its group open and the document unmarked, with or without a reload. The earlier typed-character controls inserted text from the self-test's task, so they showed this too; keys sent through the event queue were marked after every reload on the unfixed code (16 of 16 rounds).
+
+removeAllActions() is not the cause here: the revert has already emptied the undo manager (level 0) when applyExternalText runs, and skipping the call changed nothing. Why the brief's stand-alone probe marked 8 of 8 runs without that call is not explained.
+
+The exposed real path is image paste and drop. In one trace a task-made edit was unmarked when the file watcher polled after a save, and the watcher reverted it.
+
+---
 <!-- COMMENTS:END -->
+
+## Final Summary
+
+<!-- SECTION:FINAL_SUMMARY:BEGIN -->
+Pasted and dropped images now go in through EditorTextView.applyOutsideEvent, which closes its own undo group, so the document is marked as edited at once. This applies to every image paste or drop, not only after a reload. applyExternalText is unchanged.
+
+Evidence: 792 Core and 594 app tests pass. The image-paste self-test step failed its new assertion before the fix and passes after it. The new SelfTestReload step (three reloads: mark, undo, redo, save) passes; it is a guard, because typed keys were already marked before the fix. The full local e2e had 11 failures: 9 known on this Mac, plus the source-view typing check, which fails the same way on the pre-change build, and the fold-commands focus check.
+
+Not checked: edits AppKit may make outside an event (Writing Tools, VoiceOver table controls).
+<!-- SECTION:FINAL_SUMMARY:END -->

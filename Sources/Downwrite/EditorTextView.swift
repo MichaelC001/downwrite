@@ -189,7 +189,8 @@ final class EditorTextView: NSTextView {
         if scrollToSelection { scrollRangeToVisible(edit.selection) }
     }
 
-    /// `apply` for an edit made by a task rather than by a key, a click or a menu item, as one named undo step that is complete at once.
+    /// `apply` for an edit made by a task rather than by a key, a click or a menu item, as one named undo step that is complete at once
+    /// (as long as no other undo group is open, which outside an event none is).
     /// `NSDocument` counts an edit when its undo group closes, and AppKit closes the group it opened by itself only at the end of an
     /// event. Outside one the group could stay open: the document was not marked as edited, and the file watcher, taking it for
     /// unedited, could revert the edit (DW-021).
