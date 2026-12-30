@@ -4,6 +4,9 @@ title: Heading marker stays visible in quotes and list items
 status: To Do
 assignee: []
 created_date: '2026-12-30T06:11:19Z'
+updated_date: '2026-12-30T06:18:48Z'
+field_updated_at:
+  content: '2026-12-30T06:18:48.362Z'
 labels:
   - ready-for-agent
 dependencies:
@@ -12,11 +15,12 @@ references:
   - DW-017
   - DW-027
   - DW-041
+priority: low
 type: bug
 workflow_history:
   - at: '2026-12-30T06:11:19Z'
-    status: To Do
     author: Claude
+    status: To Do
 ---
 
 ## Description

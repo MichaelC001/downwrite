@@ -4,16 +4,20 @@ title: Exporting damages math source
 status: To Do
 assignee: []
 created_date: '2026-12-30T06:11:18Z'
+updated_date: '2026-12-30T06:18:47Z'
+field_updated_at:
+  content: '2026-12-30T06:18:47.752Z'
 labels:
   - ready-for-agent
 dependencies: []
 references:
   - DW-004
+priority: medium
 type: bug
 workflow_history:
   - at: '2026-12-30T06:11:19Z'
-    status: To Do
     author: Claude
+    status: To Do
 ---
 
 ## Description

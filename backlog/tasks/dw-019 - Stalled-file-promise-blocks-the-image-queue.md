@@ -4,10 +4,10 @@ title: Stalled file promise blocks the image queue
 status: To Do
 assignee: []
 created_date: '2026-11-28T01:26:50Z'
-updated_date: '2026-12-30T06:11:28Z'
+updated_date: '2026-12-30T06:18:48Z'
 field_updated_at:
   labels: '2026-12-30T06:11:28.391Z'
-  content: '2026-12-30T06:11:28.808Z'
+  content: '2026-12-30T06:18:48.221Z'
 labels:
   - risk
   - ready-for-agent
@@ -19,6 +19,7 @@ references:
     (docs/changes/2026-10-13-paste-and-drop-images/review.md, not checked by the
     reviewer)
   - https://app.todoist.com/app/task/6hmGwrpHHmVvMpVH
+priority: low
 type: bug
 ---
 

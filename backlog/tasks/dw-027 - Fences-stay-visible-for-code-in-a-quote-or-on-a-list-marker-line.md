@@ -4,10 +4,10 @@ title: Fences stay visible for code in a quote or on a list-marker line
 status: To Do
 assignee: []
 created_date: '2026-11-28T03:34:05Z'
-updated_date: '2026-12-30T06:11:30Z'
+updated_date: '2026-12-30T06:18:47Z'
 field_updated_at:
   labels: '2026-12-30T06:11:30.161Z'
-  content: '2026-12-30T06:11:30.677Z'
+  content: '2026-12-30T06:18:47.665Z'
 labels:
   - ready-for-agent
 dependencies: []
@@ -15,6 +15,7 @@ references:
   - >-
     docs/backlog-items/BUG-fence-in-quote-or-list-marker-line-not-hidden.md
     (found during DW-012, 2026-10-11)
+priority: medium
 type: bug
 ---
 

@@ -4,10 +4,10 @@ title: 'Setext heading starting with # treated as ATX'
 status: To Do
 assignee: []
 created_date: '2026-11-28T01:26:50Z'
-updated_date: '2026-12-30T06:11:27Z'
+updated_date: '2026-12-30T06:18:48Z'
 field_updated_at:
   labels: '2026-12-30T06:11:27.394Z'
-  content: '2026-12-30T06:11:27.394Z'
+  content: '2026-12-30T06:18:48.150Z'
 labels:
   - ready-for-agent
 dependencies: []
@@ -16,6 +16,7 @@ references:
     DW-002 review, 2026-10-14
     (docs/changes/2026-10-13-paste-and-drop-images/review.md, finding 2)
   - https://app.todoist.com/app/task/6hmGwrgQgjfrX7FH
+priority: low
 type: bug
 ---
 

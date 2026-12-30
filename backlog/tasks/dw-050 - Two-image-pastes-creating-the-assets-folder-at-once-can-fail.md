@@ -4,16 +4,20 @@ title: Two image pastes creating the assets folder at once can fail
 status: To Do
 assignee: []
 created_date: '2026-12-30T06:11:19Z'
+updated_date: '2026-12-30T06:18:48Z'
+field_updated_at:
+  content: '2026-12-30T06:18:48.423Z'
 labels:
   - ready-for-agent
 dependencies: []
 references:
   - DW-002
+priority: low
 type: bug
 workflow_history:
   - at: '2026-12-30T06:11:20Z'
-    status: To Do
     author: Claude
+    status: To Do
 ---
 
 ## Description

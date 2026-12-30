@@ -4,16 +4,17 @@ title: File ▸ Move To… fails with a ViewBridge error
 status: To Do
 assignee: []
 created_date: '2026-11-28T01:26:50Z'
-updated_date: '2026-12-30T06:11:26Z'
+updated_date: '2026-12-30T06:18:47Z'
 field_updated_at:
   labels: '2026-12-30T06:11:26.346Z'
-  content: '2026-12-30T06:11:26.794Z'
+  content: '2026-12-30T06:18:47.561Z'
 labels:
   - ready-for-agent
 dependencies: []
 references:
   - user report, 2026-10-14
   - https://app.todoist.com/app/task/6hm3gM7M66gfvXVq
+priority: medium
 type: bug
 ---
 
